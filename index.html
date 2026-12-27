@@ -998,3 +998,801 @@ const ARTSVG = (() => {
     <g class="m-bolt" fill="#fff6a8" stroke="#ffd23c" stroke-width="3" stroke-linejoin="round">
       <path d="M126 196 L94 262 L120 258 L96 322 L164 232 L134 236 L158 196Z"/><path d="M322 204 L300 252 L322 250 L304 300 L360 228 L334 232 L352 196Z"/></g>
     <g class="m-rain" stroke="#bfe2ff" stroke-width="3" stroke-linecap="round" opacity=".6">${Array.from({length:22},(_,i)=>`<path d="M${60+i*16+(i%3)*5} ${220+(i*37)%70} l-10 22"/>`).join('')}</g>
+    ${puff(96,150,66,'sd')}${puff(370,146,70,'sd')}${puff(150,100,78,'sd')}${puff(304,92,82,'sd')}${puff(230,78,84,'sl')}
+    ${puff(176,160,84,'sd')}${puff(292,162,86,'sd')}${puff(232,168,92,'sd')}${puff(118,178,46,'sd')}${puff(350,184,50,'sd')}
+    ${puff(186,62,44,'sl')}${puff(280,56,40,'sl')}
+    <path d="M140 108 L214 138" stroke="#0e1222" stroke-width="16" stroke-linecap="round"/><path d="M320 108 L250 138" stroke="#0e1222" stroke-width="16" stroke-linecap="round"/>
+    <g class="m-eye"><path d="M146 136 C166 122 200 130 210 154 C188 168 154 164 146 136Z" fill="url(#se)"/><path d="M318 136 C298 122 264 130 254 154 C276 168 310 164 318 136Z" fill="url(#se)"/>
+    <circle cx="182" cy="148" r="7" fill="#0b2a44"/><circle cx="282" cy="148" r="7" fill="#0b2a44"/></g>
+    <path d="M176 204 C200 184 264 184 292 204 C280 240 258 252 232 252 C206 252 184 240 176 204Z" fill="#0c0f1d"/>
+    <path d="M188 202 l12 18 l12 -20 l12 22 l12 -22 l12 20 l12 -20 l12 18" fill="none" stroke="#dbe6ff" stroke-width="5" stroke-linejoin="round"/>
+    <g class="m-wind" fill="none" stroke="#dff3ff" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M10 120 q60 -22 100 -4 q20 14 2 24 q-20 6 -18 -14"/><path d="M450 108 q-60 -26 -96 -4 q-18 16 0 24 q18 4 16 -14"/><path d="M14 224 q56 10 96 -8"/><path d="M446 232 q-54 14 -92 -6"/></g>`,'monster m-storm');
+  }
+
+  /* ----- постройки на карте ----- */
+  function rain(){
+    return svg('0 0 120 120',`${lin('rw',[[0,'#8a5a30'],[1,'#55341a']],1,0)}
+    <ellipse cx="60" cy="112" rx="40" ry="7" fill="#000" opacity=".3"/>
+    <path d="M14 30 L60 56 L106 30 L98 22 L60 44 L22 22Z" fill="#d8c59b" stroke="#6b5535" stroke-width="3"/>
+    <path d="M18 26 L22 100 M102 26 L98 100" stroke="#6a4525" stroke-width="6" stroke-linecap="round"/>
+    <path d="M36 62 h48 q8 24 0 48 h-48 q-8 -24 0 -48Z" fill="url(#rw)" stroke="#3b230f" stroke-width="3"/>
+    <path d="M32 74 h56 M32 98 h56" stroke="#2d2a27" stroke-width="5"/><ellipse cx="60" cy="63" rx="22" ry="6" fill="#4fc3e8"/>`);
+  }
+  function nets(){
+    return svg('0 0 160 90',`<g stroke="#e9dfc3" stroke-width="1.6" fill="none" opacity=".9">
+    ${Array.from({length:9},(_,i)=>`<path d="M${12+i*17} 26 Q${20+i*15} 56 ${24+i*14} 78"/>`).join('')}
+    <path d="M10 26 Q80 44 150 26 M16 44 Q80 62 142 44 M22 62 Q80 80 136 62 M26 78 Q80 92 132 78"/></g>
+    ${[10,33,57,80,103,127,150].map((x,i)=>`<circle cx="${x}" cy="${26+Math.sin(i/6*Math.PI)*9}" r="8" fill="#f08a3c" stroke="#8a3d10" stroke-width="2"/>`).join('')}`);
+  }
+  function hut(){
+    return svg('0 0 170 140',`<ellipse cx="85" cy="130" rx="72" ry="9" fill="#000" opacity=".3"/>
+    <path d="M32 66 h106 v62 h-106Z" fill="#8b6236" stroke="#3f2a14" stroke-width="3"/>
+    <path d="M44 68 v60 M58 68 v60 M72 68 v60 M98 68 v60 M112 68 v60 M126 68 v60" stroke="#5f401f" stroke-width="3"/>
+    <path d="M70 128 v-40 q15 -14 30 0 v40Z" fill="#2a1a0c"/>
+    <path d="M10 76 L85 10 L160 76 L140 78 L85 32 L30 78Z" fill="#d9b35b" stroke="#80601f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M30 70 L85 22 L140 70 L85 40Z" fill="#c79c45"/>
+    <g stroke="#8c6a22" stroke-width="2">${Array.from({length:11},(_,i)=>`<path d="M${24+i*12} ${66-Math.sin(i/10*Math.PI)*42} l${i<5?-5:5} 14"/>`).join('')}</g>`);
+  }
+  function beacon(){
+    return svg('0 0 90 170',`<path d="M20 166 L40 52 M70 166 L50 52 M45 166 L45 52 M28 122 L62 122 M34 88 L56 88" stroke="#6a4525" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M24 42 h42 l-8 18 h-26Z" fill="#3b3b40" stroke="#17171a" stroke-width="3"/>
+    <g class="flame"><path d="M45 4 C62 22 62 32 56 42 h-22 C28 32 32 20 45 4Z" fill="#ff8a2a"/><path d="M45 18 C54 28 54 34 50 42 h-10 C36 34 38 28 45 18Z" fill="#ffe27a"/></g>`);
+  }
+  function scaffold(){
+    return svg('0 0 100 90',`<g stroke="#e8c98f" stroke-width="6" stroke-linecap="round" fill="none"><path d="M18 84 V20 M82 84 V20 M14 26 H86 M14 56 H86 M18 54 L82 28"/></g>
+    <path d="M38 84 h30 v-10 h-30Z" fill="#a9763f"/>`);
+  }
+  /* Сигнальная пирамида растёт вместе с очками сигнала. */
+  function pyre(level,lit){
+    const logs=[[14,100,106,100],[20,88,100,88],[28,100,60,46],[92,100,60,46],[44,100,66,40],[78,100,54,40],[60,100,60,28],[34,76,86,76],[40,64,80,64]];
+    const n=Math.max(0,Math.min(logs.length,Math.ceil(level*logs.length)));
+    return svg('0 0 120 110',`${logs.slice(0,n).map(([x1,y1,x2,y2])=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#4d2f16" stroke-width="10" stroke-linecap="round"/><path d="M${x1} ${y1} L${x2} ${y2}" stroke="#9a6a38" stroke-width="5" stroke-linecap="round"/>`).join('')}
+    ${lit?`<g class="flame"><path d="M60 -6 C92 26 92 50 78 68 H42 C28 50 36 30 60 -6Z" fill="#ff7a22"/><path d="M60 20 C76 38 74 54 68 66 H52 C44 54 46 40 60 20Z" fill="#ffe27a"/></g>`:''}`);
+  }
+  return {boars:boar,crab,storm,rain,nets,hut,beacon,scaffold,pyre}; // ключи врагов совпадают с Engine.BATTLES
+})();
+
+/* Игровое поле: нарисованный остров, тропа из клеток, фишки-персонажи и камера. */
+const Board = (() => {
+  const MW=1672, MH=941, R=30;
+  const XY=[[262,318],[209,372],[175,440],[162,515],[172,590],[205,659],[258,712],[322,754],[392,783],[463,809],[534,838],[607,859],[682,869],[758,872],[835,869],[910,859],[985,845],[1059,828],[1132,807],[1205,784],[1276,757],[1348,732],[1419,704],[1484,665],[1543,617],[1574,549],[1566,474],[1514,420],[1444,390],[1369,386],[1293,397],[1221,421],[1166,471],[1124,534],[1065,583],[1000,622],[928,647],[853,660],[777,662],[701,655],[626,644],[554,620],[489,581],[439,523],[419,451],[449,383],[511,339],[585,320],[660,322],[735,336],[811,345],[887,349],[962,341],[1034,316],[1084,259],[1073,190],[1016,140],[947,108],[872,104],[800,128]];
+  const BEND={8:105,14:-62,19:46,30:-105,38:-150,46:-66,54:-10,57:-66};
+  const FILL={start:'#c98a24',plain:'#96602f',go:'#ee8612',again:'#ee8612',skip:'#2b79d6',slow:'#2b79d6',item:'#2c9646',card:'#8443c4',battle:'#b3241c',risk:'#0d8c90',camp:'#dd9c00',finish:'#dd9c00'};
+  const LABEL={again:'ЕЩЁ БРОСОК!',skip:'ПРОПУСК ХОДА',camp:'ПРИВАЛ'};
+  const FIG={leader:.96,medic:.96,builder:1.08,hunter:.93,craftsman:.86,sailor:1,nature:.93};
+  const LAYOUT=[[],[[0,0]],[[-30,2],[30,2]],[[-46,14],[46,14],[0,-22]],[[-44,14],[44,14],[-24,-28],[24,-28]],[[-46,8],[0,16],[46,8],[-24,-22],[24,-22]],
+    [[-48,12],[0,18],[48,12],[-48,-22],[0,-26],[48,-22]],[[-50,14],[0,22],[50,14],[-50,-22],[0,-30],[50,-22],[0,-4]]];
+  const speed=()=>window.OSTROV_SPEED||1;
+
+  /* ---------- геометрия ---------- */
+  function curve(a,b,bend){
+    const [x1,y1]=XY[a],[x2,y2]=XY[b], dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
+    const k=bend!==undefined?bend:(BEND[a]!==undefined&&Engine.CELLS[a].to===b?BEND[a]:(dx>0?-1:1)*len*.28);
+    return {x1,y1,cx:(x1+x2)/2-dy/len*k, cy:(y1+y2)/2+dx/len*k, x2,y2,len};
+  }
+  const at=(q,t)=>[(1-t)*(1-t)*q.x1+2*(1-t)*t*q.cx+t*t*q.x2, (1-t)*(1-t)*q.y1+2*(1-t)*t*q.cy+t*t*q.y2];
+  const road=()=>XY.slice(0,-1).reduce((d,p1,i)=>{
+    const p0=XY[i-1]||p1, p2=XY[i+1], p3=XY[i+2]||p2;
+    return d+`C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`;
+  },`M${XY[0][0]} ${XY[0][1]}`);
+
+  function arrowSvg(i,c){
+    const q=curve(i,c.to), good=c.to>i, t0=(R+4)/Math.max(q.len,120), t1=1-(R+16)/Math.max(q.len,120);
+    const pts=[]; for(let k=0;k<=24;k++) pts.push(at(q,t0+(t1-t0)*k/24));
+    const [ex,ey]=pts[24], [bx,by]=pts[22], a=Math.atan2(ey-by,ex-bx)*180/Math.PI;
+    const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+    return `<g class="arrow ${good?'good':'bad'}"><path class="under" d="${d}"/><path class="dash" d="${d}"/><path class="head" transform="translate(${ex} ${ey}) rotate(${a})" d="M-6 -15L22 0L-6 15L1 0Z"/></g>`;
+  }
+  function cellSvg(c,i){
+    const [x,y]=XY[i], good=c.to>i;
+    const fill=c.type==='arrow'?(good?'#2c9646':'#cf3026'):FILL[c.type];
+    const icon={card:'❓',battle:'⚔️',camp:'🔥',again:'🎲',skip:'💤',slow:'🤢',go:'👣',finish:'🚩',arrow:good?'⬆️':'⬇️'}[c.type] || c.icon || (c.item&&Engine.ITEMS[c.item].icon);
+    const num=c.type==='start'?'★':c.type==='finish'?'🏁':i;
+    return `<g class="cell t-${c.type}" data-i="${i}" transform="translate(${x} ${y})">
+      <circle class="sh" cy="5" r="${R+2}"/><circle class="c" r="${R}" fill="${fill}"/><circle class="shine" cx="-7" cy="-10" r="11"/>
+      <text class="n" y="1">${num}</text>${icon&&c.type!=='finish'?`<g class="badge" transform="translate(21 -23)"><circle r="16"/><text y="1">${icon}</text></g>`:''}</g>`;
+  }
+  function labelSvg(c,i){
+    if(!LABEL[c.type]) return '';
+    const [x,y]=XY[i], dy={6:52,11:56,29:-48,47:-50,55:6,16:56,36:52,24:6,28:54}[i];
+    const dx={6:-66,55:-112,24:-118,28:-86}[i]||0;
+    return `<text class="label ${c.type}" x="${x+dx}" y="${y+(dy!==undefined?dy:-48)}">${LABEL[c.type]}</text>`;
+  }
+
+  const el=document.createElement('div'); el.id='board';
+  const pct=(x,y)=>`left:${(x/MW*100).toFixed(3)}%;top:${(y/MH*100).toFixed(3)}%`;
+  el.innerHTML=`<div class="view">
+    <div class="world">
+      <img class="mapimg" src="${ART.map}" alt="Карта острова" draggable="false">
+      <div class="sea" style="-webkit-mask-image:url(${ART.mask_water});mask-image:url(${ART.mask_water})"><i style="background-image:url(${ART.tile_spark})"></i><i style="background-image:url(${ART.tile_spark})"></i></div>
+      <div class="falls" style="${pct(1027,180)};width:${153/MW*100}%;height:${170/MH*100}%;-webkit-mask-image:url(${ART.mask_fall});mask-image:url(${ART.mask_fall})"></div>
+      <div class="mist" style="${pct(1100,345)}"></div>
+      <div class="campfire" style="${pct(793,468)}"><i class="glow"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></div>
+      <i class="torch" style="${pct(1297,322)}"></i><i class="torch" style="${pct(1376,328)}"></i>
+      <div class="shadows"><i></i><i></i></div>
+      <svg class="path" viewBox="0 0 ${MW} ${MH}">
+        <path class="road edge" d="${road()}"/><path class="road sand" d="${road()}"/>
+        ${Engine.CELLS.map((c,i)=>c.type==='arrow'?arrowSvg(i,c):'').join('')}
+        ${Engine.CELLS.map(cellSvg).join('')}
+        ${Engine.CELLS.map(labelSvg).join('')}
+        <text class="sign" x="448" y="256" transform="rotate(-7 448 256)">СТАРТ</text>
+        <text class="sign" x="664" y="100" transform="rotate(-5 664 100)">ФИНИШ</text>
+      </svg>
+      <div class="rings"></div>
+      <div class="pawns"></div>
+      <div class="floats"></div>
+      <div class="birds">${[0,1,2,3].map(i=>`<svg class="bird b${i}" viewBox="0 0 40 20"><path d="M2 12 Q11 2 20 11 Q29 2 38 12"/></svg>`).join('')}</div>
+      <div class="lava"></div>
+    </div>
+    <div class="tint"></div>
+    <div class="flash"></div>
+    <div class="tip" hidden></div>
+    <button class="mapbtn" data-do="overview" aria-label="Вся карта" title="Вся карта / следить за фишкой">🗺️</button>
+  </div>`;
+  const $=s=>el.querySelector(s);
+  const view=$('.view'), world=$('.world'), box=$('.pawns'), floats=$('.floats'), rings=$('.rings'), tip=$('.tip');
+  const pawns=new Map();
+
+  /* ---------- камера ---------- */
+  let cam={x:MW/2,y:MH/2,z:1}, overview=false;
+  function apply(){
+    const vw=view.clientWidth, vh=view.clientHeight; if(!vw||!vh) return;
+    const ww=Math.max(vw,vh*MW/MH), wh=ww*MH/MW, s=ww/MW;
+    world.style.width=ww+'px'; world.style.height=wh+'px';
+    const z=overview?Math.min(vw/ww,vh/wh):cam.z;
+    const fit=(t,v,w)=>w<=v?(v-w)/2:Math.min(0,Math.max(v-w,t));
+    const tx=fit(vw/2-cam.x*s*z,vw,ww*z), ty=fit(vh/2-cam.y*s*z,vh,wh*z);
+    world.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;
+  }
+  const narrow=()=>view.clientWidth<640;
+  function look(x,y,z){ cam={x,y,z}; apply(); }
+  const follow=(x,y)=>look(x,y,narrow()?1:1.45);
+  function home(i){ if(narrow()) look(...XY[i||0],1); else look(MW/2,MH/2,1); }
+  addEventListener('resize',apply);
+
+  /* ---------- фишки ---------- */
+  const put=(p,x,y,lift=0)=>{ p.x=x; p.y=y; p.el.style.left=(x/MW*100)+'%'; p.el.style.top=((y+10)/MH*100)+'%'; p.fig.style.translate=`0 ${-lift}%`; p.el.style.zIndex=Math.round(y); };
+  function tween(ms,fn){
+    return new Promise(done=>{
+      const d=ms*speed(); let over=false;
+      const end=()=>{ if(over) return; over=true; fn(1); done(); };
+      if(d<16||document.hidden) return end();
+      const t0=performance.now(), step=t=>{ if(over) return; const k=Math.min(1,Math.max(0,(t-t0)/d)); fn(k); k<1?requestAnimationFrame(step):end(); };
+      requestAnimationFrame(step); setTimeout(end,d+300);
+    });
+  }
+  function targets(){
+    const by={}; pawns.forEach(p=>(by[p.cell]=by[p.cell]||[]).push(p));
+    const out=new Map();
+    Object.entries(by).forEach(([cell,list])=>{ const [x,y]=XY[cell], lay=LAYOUT[Math.min(7,list.length)]; list.forEach((p,k)=>out.set(p,[x+lay[k%lay.length][0],y+lay[k%lay.length][1]])); });
+    return out;
+  }
+  function arrange(animate=true){
+    const list=[...targets()].map(([p,[x,y]])=>({p,x0:p.x,y0:p.y,x,y}));
+    if(!animate){ list.forEach(o=>put(o.p,o.x,o.y)); return Promise.resolve(); }
+    return tween(220,k=>list.forEach(o=>put(o.p,o.x0+(o.x-o.x0)*k,o.y0+(o.y-o.y0)*k)));
+  }
+  function setPlayers(players){
+    const keep=new Set(players.map(p=>p.id));
+    pawns.forEach((p,id)=>{ if(!keep.has(id)){ p.el.remove(); pawns.delete(id); } });
+    players.forEach(pl=>{
+      let p=pawns.get(pl.id);
+      if(!p||p.hero!==pl.hero){
+        if(p) p.el.remove();
+        const h=Engine.hero(pl.hero), d=document.createElement('div'); d.className='pawn'; d.dataset.id=pl.id; d.style.setProperty('--c',h.color); d.style.setProperty('--k',FIG[h.id]);
+        d.innerHTML=`<i class="base"></i><div class="fig"><img src="${ART['fig_'+h.id]}" alt="" draggable="false"></div><b class="tag"></b>`;
+        box.appendChild(d); p={el:d,fig:d.querySelector('.fig'),hero:pl.hero,x:XY[0][0],y:XY[0][1],cell:pl.pos}; pawns.set(pl.id,p);
+      }
+      p.cell=pl.pos; p.el.querySelector('.tag').textContent=pl.name;
+      p.el.classList.toggle('sick',!!(pl.skip||pl.slow)); p.el.classList.toggle('guarded',pl.items.shield>0);
+    });
+  }
+  function sync(players,active){
+    setPlayers(players); arrange(false);
+    setActive(active);
+  }
+  function setActive(id){ pawns.forEach((p,k)=>p.el.classList.toggle('on',k===id)); }
+  function ring(i,color){
+    const d=document.createElement('i'); d.style.cssText=pct(...XY[i]); d.style.borderColor=color||'#fff'; rings.appendChild(d); setTimeout(()=>d.remove(),900);
+  }
+  async function walk(id,from,to){
+    const p=pawns.get(id); if(!p) return;
+    const dir=to>from?1:-1, n=Math.abs(to-from), ms=Math.max(130,Math.min(260,1500/n));
+    p.el.classList.add('moving');
+    for(let i=from+dir;dir>0?i<=to:i>=to;i+=dir){
+      const x0=p.x, y0=p.y, [x,y]=XY[i];
+      follow(x,y);
+      await tween(ms,k=>put(p,x0+(x-x0)*k,y0+(y-y0)*k,Math.sin(Math.PI*k)*34));
+      p.cell=i; SFX.play('hop'); ring(i,getComputedStyle(p.el).getPropertyValue('--c'));
+    }
+    p.el.classList.remove('moving'); SFX.play('land');
+    p.el.classList.remove('squash'); void p.el.offsetWidth; p.el.classList.add('squash');
+    await arrange();
+  }
+  async function jump(id,from,to){
+    const p=pawns.get(id); if(!p) return;
+    const q=curve(from,to), x0=p.x, y0=p.y;
+    p.el.classList.add('moving','flying'); SFX.play(to>from?'climb':'slide');
+    follow(x0,y0);
+    let seen=0;
+    await tween(1100,k=>{
+      const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, [x,y]=at(q,e);
+      put(p,x+(x0-q.x1)*(1-e),y+(y0-q.y1)*(1-e),Math.sin(Math.PI*e)*55);
+      if(k-seen>.18||k===1){ seen=k; follow(x,y); }
+    });
+    p.cell=to; p.el.classList.remove('moving','flying'); SFX.play('land'); ring(to,to>from?'#7dff9a':'#ff7a6a');
+    await arrange();
+  }
+  function float(id,text,cls){
+    const p=pawns.get(id); if(!p) return;
+    const d=document.createElement('b'); d.className=cls||''; d.textContent=text; d.style.cssText=pct(p.x,p.y-95); floats.appendChild(d); setTimeout(()=>d.remove(),2200);
+  }
+  function focus(id){ const p=pawns.get(id); if(p) follow(p.x,p.y); }
+  function rest(id){ const p=pawns.get(id); home(p?p.cell:0); }
+  function flash(){ view.classList.remove('zap'); void view.offsetWidth; view.classList.add('zap'); setTimeout(()=>view.classList.remove('zap'),700); }
+  function shake(){ view.classList.remove('quake'); void view.offsetWidth; view.classList.add('quake'); setTimeout(()=>view.classList.remove('quake'),900); }
+  function heat(k){ view.style.setProperty('--heat',Math.max(0,Math.min(1,k)).toFixed(2)); }
+  function erupt(on){
+    view.classList.toggle('erupt',!!on);
+    $('.lava').innerHTML=on?Array.from({length:60},(_,i)=>`<i style="${pct(815,110)};--dx:${(i*47%90-45)}vmin;--up:${18+i*29%30}vmin;animation-delay:${-(i*.053)}s;width:${8+i%4*4}px;height:${8+i%4*4}px"></i>`).join(''):'';
+    if(on){ overview=false; home(59); shake(); }
+  }
+
+  /* подсказка по клетке */
+  let tipTimer=null;
+  $('.path').addEventListener('click',e=>{
+    const g=e.target.closest('.cell'); if(!g) return;
+    const i=+g.dataset.i, c=Engine.CELLS[i];
+    const title=c.type==='card'?'Клетка «Событие»':c.type==='plain'?'Обычная клетка':c.title;
+    const text=c.type==='card'?'Тянешь случайную карту: может повезти, а может и нет.':c.type==='plain'?'Здесь всё спокойно.':c.text;
+    tip.innerHTML=`<b></b><span></span>`; tip.firstChild.textContent=`${i}. ${title}`; tip.lastChild.textContent=text; tip.hidden=false;
+    clearTimeout(tipTimer); tipTimer=setTimeout(()=>tip.hidden=true,3500);
+  });
+
+  return {el,XY,tween,clear(){ floats.innerHTML=''; rings.innerHTML=''; tip.hidden=true; },sync,setPlayers,arrange,setActive,walk,jump,float,ring,focus,rest,flash,shake,heat,erupt,apply,
+    toggleOverview(){ overview=!overview; apply(); },
+    get overview(){ return overview; }};
+})();
+
+/* Кубик во весь экран: крутится, пока игрок не нажмёт «Стоп», потом плавно тормозит на выпавшей грани. */
+const Dice = (() => {
+  const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+  const FACE={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
+  const speed=()=>window.OSTROV_SPEED||1;
+  const CUBE=`<div class="die3d"><div class="cube">${[1,2,3,4,5,6].map(v=>`<div class="face f${v}">${[1,2,3,4,5,6,7,8,9].map(i=>`<i class="${PIPS[v].includes(i)?'p':''}"></i>`).join('')}</div>`).join('')}</div></div>`;
+  const box=document.createElement('div'); box.id='dice'; document.body.appendChild(box);
+  let live=null, arm=null;
+
+  const draw=c=>{ c.el.style.transform=`rotateX(${c.x}deg) rotateY(${c.y}deg) rotateZ(${c.z}deg)`; };
+  /* ближайший угол нужной грани не меньше чем через полный оборот по ходу вращения */
+  const aim=(from,v,face)=>{ const d=v<0?-1:1; return d*(d*face+360*Math.ceil((d*from+360-d*face)/360)); };
+  function halt(){ if(!live) return; cancelAnimationFrame(live.raf); clearInterval(live.rattle); clearTimeout(arm); }
+  function close(){ halt(); live=null; box.className=''; box.innerHTML=''; delete box.dataset.do; }
+  function names(list){ box.querySelectorAll('.slot small').forEach((s,i)=>s.textContent=(list||[])[i]||''); }
+
+  /* o: {count, title, names, stop} */
+  function start(o){
+    close();
+    box.innerHTML=`<p class="who"></p><div class="cubes">${Array.from({length:o.count},()=>`<div class="slot">${CUBE}<small></small></div>`).join('')}</div>
+      <div class="result"><b></b><span></span></div>${o.stop?'<button class="stopbtn" disabled>СТОП!</button>':''}`;
+    box.querySelector('.who').textContent=o.title||''; names(o.names);
+    box.className=o.stop?'on mine':'on';
+    const cubes=[...box.querySelectorAll('.cube')].map((el,i)=>({el,x:Math.random()*360,y:Math.random()*360,z:0,vx:540+Math.random()*160,vy:(i%2?-1:1)*(420+Math.random()*160)}));
+    cubes.forEach(draw);
+    const me=live={cubes};
+    let last=performance.now();
+    const frame=t=>{
+      if(live!==me) return;
+      const dt=Math.min(.05,Math.max(0,(t-last)/1000)); last=t;
+      cubes.forEach((c,i)=>{ c.x+=c.vx*dt; c.y+=c.vy*dt; c.z=Math.sin(t/300+i)*28; draw(c); });
+      me.raf=requestAnimationFrame(frame);
+    };
+    me.raf=requestAnimationFrame(frame);
+    me.rattle=setInterval(()=>SFX.play('tick'),290);
+    SFX.play('dice');
+    /* кнопка оживает чуть позже, чтобы двойное нажатие не остановило кубик сразу */
+    if(o.stop) arm=setTimeout(()=>{ box.dataset.do='stop'; const b=box.querySelector('.stopbtn'); if(b) b.disabled=false; },400*speed());
+  }
+  /* «Стоп» нажат: кнопка гаснет, кубик крутится до прихода результата */
+  function stopped(){
+    clearTimeout(arm); box.classList.remove('mine'); delete box.dataset.do;
+    const b=box.querySelector('.stopbtn'); if(b){ b.style.visibility='hidden'; b.disabled=true; }
+  }
+  function settle(values){
+    if(!live) return Promise.resolve();
+    halt(); stopped();
+    const me=live, goals=me.cubes.map((c,i)=>{ const [fx,fy]=FACE[values[i]]; return {c,x:c.x,y:c.y,z:c.z,tx:aim(c.x,c.vx,fx),ty:aim(c.y,c.vy,fy)}; });
+    const ms=2200;
+    [.04,.11,.2,.31,.45,.63].forEach(k=>setTimeout(()=>{ if(live===me) SFX.play('hop'); },k*ms*speed()));
+    return Board.tween(ms,k=>{
+      if(live!==me) return;
+      const e=1-Math.pow(1-k,3);
+      goals.forEach(g=>{ g.c.x=g.x+(g.tx-g.x)*e; g.c.y=g.y+(g.ty-g.y)*e; g.c.z=g.z*(1-e); draw(g.c); });
+    });
+  }
+  function result(big,note){
+    const r=box.querySelector('.result'); if(!r) return;
+    r.querySelector('b').textContent=big; r.querySelector('span').textContent=note||''; box.classList.add('done');
+  }
+  return {start,stopped,settle,result,names,close,
+    get on(){ return !!live; }, get count(){ return live?live.cubes.length:0; }, get ready(){ return box.dataset.do==='stop'; }};
+})();
+
+/* Интерфейс: меню, комната, ход партии и показ событий на поле. */
+const app=document.getElementById('app');
+const NO_NET=!!window.OSTROV_NO_NET;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const copyOf=o=>JSON.parse(JSON.stringify(o));
+const wait=ms=>new Promise(r=>setTimeout(r,ms*(window.OSTROV_SPEED||1)));
+const H=id=>Engine.hero(id);
+const IT=Engine.ITEMS;
+const roomParam=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
+const saved=LS.get('menu')||{};
+const U={tab:roomParam&&!NO_NET?'net':'local', mode:saved.mode||'race', order:saved.order||['leader','medic'], names:saved.names||{},
+  name:saved.name||'', hero:saved.hero||'leader', code:roomParam, invited:!!roomParam, use:null, compass:6, log:[], sent:-1};
+const keepMenu=()=>LS.set('menu',{mode:U.mode,order:U.order,names:U.names,name:U.name,hero:U.hero});
+
+app.innerHTML=`<section id="menu"></section>
+<section id="game" hidden>
+  <header class="top"><b class="brand">Остров: 7 дней</b><span class="room"></span><button class="ic" data-do="mute" aria-label="Звук"></button><button class="ic" data-do="help" aria-label="Правила">?</button><button class="ic txt" data-do="menu">Меню</button></header>
+  <div class="layout">
+    <div class="stage"><div class="banner"></div></div>
+    <aside class="side"><div class="turn"></div><div class="volcano" hidden></div><ul class="players"></ul><ol class="log"></ol></aside>
+  </div>
+</section>`;
+const menu=document.getElementById('menu'), game=document.getElementById('game'), stage=game.querySelector('.stage');
+stage.prepend(Board.el);
+const modal=document.createElement('div'); modal.id='modal'; document.body.appendChild(modal);
+
+function toast(text){
+  let box=document.getElementById('toasts'); if(!box){ box=document.createElement('div'); box.id='toasts'; document.body.appendChild(box); }
+  const d=document.createElement('div'); d.textContent=text; box.appendChild(d); setTimeout(()=>d.remove(),3400);
+}
+
+/* пока открыта комната или идёт партия, не даём телефону гасить экран: иначе связь рвётся */
+let wake=null, waking=false, hiddenAt=0;
+function keepAwake(){
+  if(!navigator.wakeLock) return;
+  const need=!!S.mode&&document.visibilityState==='visible';
+  if(need&&!wake&&!waking){
+    waking=true;
+    navigator.wakeLock.request('screen').then(w=>{ waking=false; wake=w; w.addEventListener('release',()=>{ if(wake===w) wake=null; }); keepAwake(); },()=>{ waking=false; });
+  } else if(!need&&wake){ const w=wake; wake=null; w.release().catch(()=>{}); }
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){ hiddenAt=Date.now(); return; }
+  keepAwake(); wakeUp(hiddenAt?Date.now()-hiddenAt:0); hiddenAt=0;
+});
+const canShare=()=>!!navigator.share&&matchMedia('(pointer: coarse)').matches;
+
+/* ---------- меню и комната ---------- */
+const heroCard=(h,on,act,taken)=>`<button class="hero${on?' on':''}" data-do="${act}" data-id="${h.id}" style="--c:${h.color}" ${taken?'disabled':''} aria-pressed="${!!on}">
+  <img src="${ART[h.id]}" alt=""><b>${h.name}</b><small>${h.text}</small>${on?'<i>✓</i>':''}</button>`;
+const modeSwitch=(value,locked)=>`<div class="modes">${[['race','🏁','Гонка','Кто первым дойдёт до вышки. Можно ставить подножки.'],['coop','🌋','Вместе против вулкана','Все должны дойти, пока вулкан не проснулся.']]
+  .map(([k,i,t,d])=>`<button class="mode${value===k?' on':''}" data-do="mode" data-id="${k}" ${locked?'disabled':''}><span>${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>`;
+
+function screenMenu(){
+  const local=LS.get('local'), host=LS.get('host'), guest=LS.get('guest');
+  const fresh=x=>x&&Date.now()-x.at<864e5;
+  const old=local&&local.game&&local.game.v===Engine.VERSION&&local.game.phase!=='over';
+  const resume=[
+    old?`<button class="btn alt" data-do="resume-local">▶ Продолжить партию на этом экране</button>`:'',
+    !NO_NET&&fresh(host)&&(!host.game||host.game.v===Engine.VERSION)?`<button class="btn alt" data-do="resume-host">Вернуть мою комнату ${esc(host.code)}</button>`:'',
+    !NO_NET&&fresh(guest)?`<button class="btn alt" data-do="resume-guest">Вернуться в комнату ${esc(guest.code)}</button>`:''
+  ].join('');
+  const localTab=`<h2>Кто играет? <span class="count">игроков: ${U.order.length}</span></h2><p class="muted">Нажмите на героев: по одному на каждого игрока, до семи.</p>
+    <div class="heroes">${Engine.HEROES.map(h=>heroCard(h,U.order.includes(h.id),'pick')).join('')}</div>
+    <div class="names">${U.order.map((id,i)=>`<label style="--c:${H(id).color}"><img src="${ART[id]}" alt=""><input data-name="${id}" maxlength="14" placeholder="Игрок ${i+1}: ${H(id).name}" value="${esc(U.names[id]||'')}"></label>`).join('')}</div>
+    <h2>Режим</h2>${modeSwitch(U.mode)}
+    <button class="btn big" data-do="play-local" ${U.order.length?'':'disabled'}>🎲 Начать игру</button>`;
+  const inviteTab=`<h2>Вас пригласили в комнату <span class="nowrap">${esc(roomParam)}</span></h2><p class="muted">Напишите имя и жмите «Войти». Героя выберете уже в комнате.</p>
+    <input class="field" id="oname" maxlength="14" placeholder="Ваше имя" value="${esc(U.name)}">
+    <div class="row mid"><button class="btn big" data-do="join">Войти в игру</button></div>
+    <div class="row mid"><button class="link" data-do="uninvite">Другая комната или своя</button></div>`;
+  const netTab=`<h2>По сети</h2><p class="muted">Каждый играет со своего телефона или компьютера. Один создаёт комнату и присылает остальным код или ссылку.</p>
+    <input class="field" id="oname" maxlength="14" placeholder="Ваше имя" value="${esc(U.name)}">
+    <div class="heroes">${Engine.HEROES.map(h=>heroCard(h,U.hero===h.id,'mine')).join('')}</div>
+    <div class="row"><button class="btn big" data-do="host">Создать комнату</button></div>
+    <div class="row join"><input class="field" id="code" maxlength="5" placeholder="КОД" value="${esc(U.code)}"><button class="btn alt" data-do="join">Войти по коду</button></div>`;
+  /* внутри ссылки claude.ai странице закрыт выход в интернет, поэтому вместо комнат — как получить свою ссылку */
+  const offTab=`<h2>По сети</h2><p>В этой ссылке комнату создать нельзя: Claude не выпускает такие страницы в интернет.</p>
+    <p><b>Как получить свою ссылку для команды</b> (один раз, удобнее с компьютера):</p>
+    <ol class="steps"><li>Скачайте из чата файл <b>ostrov.zip</b>.</li>
+    <li>Откройте сайт <b>app.netlify.com/drop</b> и перетащите архив на страницу.</li>
+    <li>Зарегистрируйтесь бесплатно и нажмите <b>Make public</b>.</li>
+    <li>Откройте свой новый адрес: «По сети» → «Создать комнату» и отправьте приглашение. Играть можно с телефонов.</li></ol>
+    <p class="muted">Без сайта (только с компьютеров): отправьте всем файл index.html. Каждый открывает его и входит по коду комнаты.</p>`;
+  return `<div class="cover${U.tab==='net'&&U.invited&&!NO_NET?' slim':''}" style="background-image:url(${ART.map})"><h1>Остров: 7 дней</h1><p>Настолка-бродилка: бросайте кубик и пробирайтесь от разбитого корабля к сигнальной вышке.</p></div>
+    ${resume?`<div class="panel row">${resume}</div>`:''}
+    <div class="panel"><div class="tabs"><button class="${U.tab==='local'?'on':''}" data-do="tab" data-id="local">На одном экране</button><button class="${U.tab==='net'?'on':''}" data-do="tab" data-id="net">По сети</button></div>
+    ${U.tab!=='net'?localTab:NO_NET?offTab:U.invited?inviteTab:netTab}</div>`;
+}
+function screenLobby(){
+  const host=S.mode==='host', me=S.roster.find(p=>p.pid===S.pid);
+  const state={connecting:'Подключаемся…',lost:'Связь потерялась, пробуем снова…',notfound:'Комната пока не отвечает. Проверьте код и попросите ведущего вернуться в игру — подключимся сами.',full:'В комнате уже семь игроков.',error:'Не получается открыть комнату. Проверьте интернет.'}[S.status];
+  const taken=S.roster.filter(p=>p.pid!==S.pid).map(p=>p.hero);
+  return `<div class="panel lobby"><p class="muted">Код комнаты</p><div class="code">${esc(S.code)}</div>
+    <div class="row mid"><button class="btn alt" data-do="copy">${canShare()?'📤 Отправить приглашение':'📋 Скопировать приглашение'}</button></div>
+    ${host&&canShare()?'<p class="muted small">Отправили — возвращайтесь в игру: друзья подключаются, пока она открыта.</p>':''}
+    ${host&&!location.protocol.startsWith('http')?'<p class="muted small">Игра открыта из файла, поэтому ссылки нет: отправьте друзьям этот же файл и код комнаты.</p>':''}
+    ${state?`<p class="warn">${state}</p>`:''}
+    <ul class="roster">${S.roster.map(p=>`<li style="--c:${H(p.hero).color}"><img src="${ART[p.hero]}" alt=""><b>${esc(p.name)}</b><span>${H(p.hero).name}</span><i class="${S.online.includes(p.pid)?'on':''}"></i></li>`).join('')}</ul>
+    ${me?`<h3>Ваш герой</h3><div class="heroes">${Engine.HEROES.map(h=>heroCard(h,me.hero===h.id,'lobby-hero',taken.includes(h.id))).join('')}</div>`:''}
+    <h3>Режим</h3>${modeSwitch(S.opts.mode,!host)}
+    ${host?`<button class="btn big" data-do="start">🎲 Начать игру (${S.roster.length})</button>`:'<p class="muted">Ждём, пока ведущий начнёт игру…</p>'}
+    <button class="btn alt" data-do="leave">Выйти</button></div>`;
+}
+
+/* ---------- ход партии ---------- */
+let shownId=null, shownSeq=-1, state=null, queue=[], running=false, epoch=0, ended=null, asked='', pending=null, spinGuard=null, spinLater=null;
+const cur=g=>g.players[g.turn];
+const who=(g,id)=>g.players.find(p=>p.id===id)||{name:'?',hero:'leader'};
+const mayAct=g=>S.mode==='local'||cur(g).id===S.pid||(S.mode==='host'&&!S.online.includes(cur(g).id));
+const log=text=>{ U.log.unshift(text); U.log.length=Math.min(U.log.length,30); };
+
+function render(){
+  keepAwake();
+  const playing=!!(S.mode&&S.game);
+  menu.hidden=playing; game.hidden=!playing; document.body.classList.toggle('playing',playing);
+  if(!playing){
+    if(shownId){ epoch++; shownId=null; running=false; queue=[]; closeModal(); Board.erupt(false); document.querySelectorAll('.confetti').forEach(x=>x.remove()); }
+    pending=null; Dice.close();
+    const focus=document.activeElement&&document.activeElement.id;
+    menu.innerHTML=S.mode?screenLobby():screenMenu();
+    if(focus){ const f=document.getElementById(focus); if(f){ f.focus(); try{ f.setSelectionRange(99,99); }catch(e){} } }
+    return;
+  }
+  game.querySelector('.room').textContent=S.mode==='local'?'':`Комната ${S.code}`+(S.status==='ok'?'':' · нет связи');
+  feed(S.game);
+}
+
+function feed(g){
+  if(g.id!==shownId){
+    epoch++; shownId=g.id; shownSeq=g.seq; state=copyOf(g); queue=[]; running=false; ended=null; asked=''; U.log=[]; U.use=null; pending=null; spinLater=null; U.sent=-1; Dice.close();
+    closeModal(); Board.erupt(false); Board.clear(); document.querySelectorAll('.confetti').forEach(x=>x.remove()); Board.sync(state.players,cur(state).id); hud();
+    Board.apply(); Board.rest(cur(state).id); scrollTo(0,0);
+    if(g.seq===0) intro(g); else settle();
+    return;
+  }
+  if(g.seq!==shownSeq){ shownSeq=g.seq; pending=null; queue.push(copyOf(g)); run(); return; }
+  if(!running){
+    state=copyOf(g); Board.setPlayers(state.players);
+    if(Dice.on&&!pending&&S.mode!=='local'&&!S.online.includes(cur(state).id)){ Dice.close(); settle(); }
+    hud();
+  }
+}
+async function run(){
+  if(running) return;
+  running=true; const mine=epoch; closeModal(); hud();
+  if(stage.getBoundingClientRect().top<0) scrollTo({top:0,behavior:'smooth'});
+  while(queue.length&&mine===epoch){
+    const next=queue.shift();
+    try{ await play(next.events,next,mine); }catch(e){ console.error(e); }
+    if(mine!==epoch) return;
+    state=next; Board.sync(state.players,cur(state).id); hud();
+  }
+  if(mine!==epoch) return;
+  running=false; U.use=null; Dice.close(); hud(); settle();
+  /* кубик начали крутить, пока здесь ещё шла анимация прошлого хода */
+  const later=spinLater; spinLater=null;
+  if(later&&later.seq===state.seq&&S.online.includes(later.pid)) onSpin(later.pid,later.count);
+}
+async function settle(){
+  const g=state; if(!g||running) return;
+  Board.heat(g.mode==='coop'?g.volcano/g.limit:0);
+  if(g.phase==='over'){ if(ended!==g.id){ ended=g.id; await ending(g); } return; }
+  ask(g);
+}
+
+async function play(events,g,mine){
+  const name=id=>who(g,id).name;
+  for(let n=0;n<events.length&&mine===epoch;n++){
+    const e=events[n];
+    if(e.t==='dice'){ Board.setActive(e.p); Board.focus(e.p); await rollDice(e.dice,e.val,e.note,name(e.p)); log(`🎲 ${name(e.p)}: выпало ${e.val}`); }
+    else if(e.t==='walk'){ Board.setActive(e.p); await Board.walk(e.p,e.from,e.to); }
+    else if(e.t==='jump'){ await Board.jump(e.p,e.from,e.to); }
+    else if(e.t==='cell'){
+      const c=Engine.CELLS[e.cell];
+      if(c.type==='battle'){ SFX.play('roar'); await wait(400); }
+      else if(c.type==='risk'){ SFX.play('drum'); await wait(300); }
+      else { const info=cellInfo(c,events.slice(n+1),e.p); log(`${info.icon} ${name(e.p)}: ${c.title}`); SFX.play(info.tone==='bad'?'bad':'good'); await popup(Object.assign(info,{kicker:`${name(e.p)} · клетка ${e.cell}`,title:c.title,text:c.text}),e.p); }
+    }
+    else if(e.t==='card'){
+      const c=Engine.card(e.card), bad=c.move<0||c.skip||c.all<0||c.volcano>0||c.fx==='lightning';
+      log(`${c.icon} ${name(e.p)}: ${c.title}`); SFX.play('card');
+      await popup({icon:c.icon,kicker:`${name(e.p)} тянет карту`,title:c.title,text:c.text,tone:bad?'bad':'good',effect:cardEffect(c),flip:true},e.p);
+    }
+    else if(e.t==='item'){ Board.float(e.p,`+${IT[e.item].icon} ${IT[e.item].name}`,'good'); SFX.play('coin'); await wait(500); }
+    else if(e.t==='shield'){ Board.float(e.p,'🛡️ Оберег спас!','good'); SFX.play('shield'); log(`🛡️ ${name(e.p)}: оберег отвёл беду`); await wait(900); }
+    else if(e.t==='immune'){ Board.float(e.p,'💊 Доктора не берёт','good'); SFX.play('heal'); await wait(800); }
+    else if(e.t==='campsave'){ Board.float(e.p,'🔥 Костёр держит','good'); await wait(600); }
+    else if(e.t==='camp'){ Board.float(e.p,'🔥 Привал!','good'); SFX.play('heal'); log(`🔥 ${name(e.p)} дошёл до костра`); await wait(600); }
+    else if(e.t==='fight'){ await fight(e,g); log(`${e.win?'💪':'💥'} ${name(e.p)}: ${e.win?'победа':'неудача'} (${e.die}${e.bonus?'+1':''})`); }
+    else if(e.t==='duel'){ await duel(e,g); log(`⚔️ Дуэль: ${name(e.p)} ${e.a} : ${e.b} ${name(e.to)}`); }
+    else if(e.t==='target'){ const c=Engine.card(e.card); const t=`${c.icon} ${name(e.p)} → ${name(e.to)}: ${c.title}`; toast(t); log(t); await wait(500); }
+    else if(e.t==='steal'){ const t=`🦜 ${name(e.p)} получает ${IT[e.item].icon} от игрока ${name(e.from)}`; toast(t); log(t); await wait(500); }
+    else if(e.t==='rope'){ Board.float(e.to,`🪢 +${e.n}`,'good'); log(`🪢 ${name(e.p)} тянет игрока ${name(e.to)} на ${e.n}`); await wait(400); }
+    else if(e.t==='note'){ toast(e.text); await wait(500); }
+    else if(e.t==='zap'){ Board.focus(e.p); Board.flash(); SFX.play('thunder'); await wait(650); }
+    else if(e.t==='volcano'){ Board.heat(e.v/g.limit); SFX.play('drum'); if(e.v<g.limit&&g.limit-e.v<=3) await banner(`🌋 До извержения ходов по кругу: ${g.limit-e.v}`,'#d5432f'); }
+    else if(e.t==='skipped'){ log(`💤 ${name(e.p)} пропускает ход`); await banner(`💤 ${name(e.p)} пропускает ход`,'#2b79d6'); }
+    else if(e.t==='again'){ await banner(`🎲 ${name(e.p)}: ещё один бросок!`,'#ee8612'); }
+    else if(e.t==='turn'){ const p=who(g,e.p); Board.setActive(e.p); Board.rest(e.p); if(g.players.length>1) await banner(S.mode!=='local'&&e.p===S.pid?'🎲 Ваш ход!':`Ход: ${p.name}`,H(p.hero).color); }
+    else if(e.t==='finish'){ SFX.play('victory'); confetti(); log(`🚩 ${name(e.p)} на вышке!`); await banner(`🚩 ${name(e.p)} добрался до вышки!`,'#dd9c00'); }
+  }
+}
+
+function cellInfo(c,rest,pid){
+  const blocked=rest.find(e=>(e.t==='shield'||e.t==='immune'||e.t==='campsave')&&e.p===pid);
+  const stopped=blocked&&!rest.some(e=>(e.t==='walk'||e.t==='jump')&&e.p===pid);
+  let icon=c.icon||(c.item?IT[c.item].icon:''), tone='good', effect='';
+  if(c.type==='go') effect=`Вперёд на ${c.n} клетки`;
+  if(c.type==='again') effect='Ещё один бросок!';
+  if(c.type==='skip'){ tone='bad'; effect='Пропуск следующего хода'; }
+  if(c.type==='slow'){ tone='bad'; effect='Следующий бросок вдвое меньше'; }
+  if(c.type==='item') effect=`${IT[c.item].icon} ${IT[c.item].name}: ${IT[c.item].text}`;
+  if(c.type==='camp'){ icon='🔥'; effect='+🍌. Дальше этого костра назад не отбросит'; }
+  if(c.type==='arrow'){ const up=rest.find(e=>e.t==='jump'&&e.p===pid); tone=up&&up.to>up.from||!up&&!blocked?'good':'bad';
+    if(!up&&blocked) tone='good'; effect=up?`${up.to>up.from?'Вперёд':'Назад'} на клетку ${up.to}`:''; if(up&&up.to<up.from) tone='bad'; }
+  if(stopped){ effect='Но на этот раз обошлось!'; tone='good'; }
+  return {icon:icon||'✨',tone,effect,art:c.art?ART[c.art]:null};
+}
+function cardEffect(c){
+  if(c.move) return c.move>0?`Вперёд на ${c.move}`:`Назад на ${-c.move}`;
+  if(c.all) return c.all>0?`Все вперёд на ${c.all}`:`Все назад на ${-c.all}`;
+  if(c.skip) return 'Пропуск следующего хода';
+  if(c.again) return 'Ещё один бросок!';
+  if(c.item) return c.item==='random'?'Случайный предмет':`${IT[c.item].icon} ${IT[c.item].name}: ${IT[c.item].text}`;
+  if(c.volcano) return c.volcano>0?'Извержение ближе на круг':'Извержение дальше на круг';
+  if(c.fx==='lightning') return 'Лидер отступает на 4';
+  return '';
+}
+
+/* ---------- кубик, объявления, окна ---------- */
+async function rollDice(values,total,note,name){
+  if(!Dice.on||Dice.count!==values.length){ Dice.start({count:values.length,title:name}); await wait(String(note).startsWith('компас')?250:1000); }
+  await Dice.settle(values);
+  Dice.result(total,note); SFX.play('pop');
+  await wait(note?1700:1400);
+  Dice.close();
+}
+async function banner(text,color){
+  const b=stage.querySelector('.banner'); b.textContent=text; b.style.setProperty('--c',color||'#2a1a0a');
+  b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  await wait(1150); b.classList.remove('on');
+}
+let modalDone=null, modalTimer=null;
+function closeModal(){
+  clearTimeout(modalTimer); modalTimer=null; modal.className=''; modal.innerHTML=''; asked='';
+  const done=modalDone; modalDone=null; if(done) done();
+}
+function openModal(html,cls){
+  closeModal(); modal.innerHTML=`<div class="card ${cls||''}">${html}</div>`; modal.className='on';
+}
+const head=o=>`${o.art?`<div class="pic" style="background-image:url(${o.art})"><span>${o.icon||''}</span></div>`:o.svg?`<div class="foe">${o.svg}</div>`:`<div class="emoji">${o.icon||''}</div>`}
+  ${o.kicker?`<p class="kicker">${esc(o.kicker)}</p>`:''}<h2>${esc(o.title)}</h2>${o.text?`<p>${esc(o.text)}</p>`:''}`;
+/* всплывающая карточка события: закрывается кнопкой или сама через несколько секунд */
+function popup(o,pid){
+  const mine=S.mode==='local'||pid===S.pid, ms=(mine?7000:4200)*(window.OSTROV_SPEED||1);
+  openModal(`${head(o)}${o.effect?`<div class="effect">${esc(o.effect)}</div>`:''}<button class="btn" data-do="ok">Дальше</button><i class="timer" style="animation-duration:${ms}ms"></i>`,`${o.tone||''}${o.flip?' flip':''}`);
+  return new Promise(done=>{ modalDone=done; modalTimer=setTimeout(closeModal,ms); });
+}
+async function fight(e,g){
+  const c=Engine.CELLS[e.cell], p=who(g,e.p);
+  if(!Dice.on||Dice.count!==1){ Dice.start({count:1,title:`${p.name}: ${c.title}`}); await wait(1000); }
+  await Dice.settle([e.die]);
+  Dice.result(e.bonus?`${e.die}+1`:e.die,`нужно ${c.need} или больше`); SFX.play('pop');
+  await wait(1400);
+  Dice.close();
+  SFX.play(e.win?'crit':'hurt'); if(!e.win) Board.shake();
+  await popup({svg:c.foe?ARTSVG[c.foe]():null,art:c.foe?null:c.art&&ART[c.art],icon:c.icon,kicker:`${p.name} · выпало ${e.die}${e.bonus?' + 1':''}`,
+    title:e.win?'Победа!':'Не вышло',tone:e.win?'good':'bad',effect:e.win?`Вперёд на ${c.win}`:`Назад на ${c.lose}`},e.p);
+}
+async function duel(e,g){
+  const a=who(g,e.p), b=who(g,e.to), face=v=>Math.max(1,Math.min(6,v));
+  if(!Dice.on||Dice.count!==2){ Dice.start({count:2,title:'Дуэль на кокосах'}); Dice.names([a.name,b.name]); await wait(1000); }
+  Dice.names([a.name,b.name]);
+  await Dice.settle([face(e.a),face(e.b)]);
+  Dice.result(`${e.a} : ${e.b}`,e.a===e.b?'Ничья: оба идут на 1 вперёд':`Побеждает ${e.a>e.b?a.name:b.name}: ему +3, сопернику −3`); SFX.play('crit');
+  await wait(2600);
+  Dice.close();
+}
+function confetti(){
+  const box=document.createElement('div'); box.className='confetti';
+  box.innerHTML=Array.from({length:110},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffd23f','#ef5b45','#3fbf6a','#3f8ee8','#c86be0','#fff'][i%6]};animation-delay:${(i%23)*.07}s;animation-duration:${2.4+(i%7)*.3}s"></i>`).join('');
+  document.body.appendChild(box); setTimeout(()=>box.remove(),6000);
+}
+
+/* решения игрока: схватка, развилка, выбор цели */
+function ask(g){
+  if(Dice.on||pending) return;
+  if(!['battle','risk','target'].includes(g.phase)){ if(asked) closeModal(); return; }
+  const p=cur(g), can=mayAct(g), key=`${g.id}:${g.seq}:${can}`;
+  if(asked===key) return;
+  let html='';
+  const waiting=`<p class="muted">Ждём решения игрока ${esc(p.name)}…</p>`;
+  if(g.phase==='target'){
+    const c=Engine.card(g.pending.card);
+    html=`${head({icon:c.icon,kicker:`Выбирает ${p.name}`,title:c.title,text:c.text})}${can?`<div class="targets">${Engine.targets(g,p,c.target).map(q=>`<button data-do="aim" data-id="${esc(q.id)}" style="--c:${H(q.hero).color}"><img src="${ART[q.hero]}" alt=""><b>${esc(q.name)}</b><small>клетка ${q.pos}</small></button>`).join('')}</div>`:waiting}`;
+  } else {
+    const c=Engine.CELLS[g.pending.cell], bonus=H(p.hero).perk==='fighter'?' У охотника +1.':'';
+    html=head({svg:c.foe?ARTSVG[c.foe]():null,art:c.foe?null:c.art&&ART[c.art],icon:c.icon,kicker:`${p.name} · клетка ${g.pending.cell}`,title:c.title,text:c.text})
+      +`<p class="need">Бросок ${c.need}+: вперёд на ${c.win}. Меньше: назад на ${c.lose}.${bonus}</p>`
+      +(!can?waiting:g.phase==='battle'?'<button class="btn big" data-do="battle">⚔️ Бросить кубик</button>':'<div class="row mid"><button class="btn big" data-do="risk" data-id="1">🎲 Рискнуть</button><button class="btn alt" data-do="risk" data-id="0">🚶 Обойти</button></div>');
+  }
+  openModal(html,'ask'); asked=key;
+}
+
+function intro(g){
+  const names=g.players.map(p=>p.name).join(', ');
+  popup({art:ART.wreck,icon:'⛵',kicker:'День 1 · Крушение',title:'Корабль разбился!',
+    text:g.mode==='coop'?`${names}: доберитесь до сигнальной вышки все вместе, пока не проснулся вулкан (кругов: ${g.limit}).`:`${names}: кто первым доберётся до сигнальной вышки и зажжёт огонь, того спасатели заберут первым.`,
+    effect:'Бросайте кубик по очереди'},cur(g).id).then(()=>{ if(state&&state.id===g.id&&!running) settle(); });
+}
+/* что можно сделать, когда партия окончена */
+function overButtons(big){
+  const toMenu='<button class="btn alt" data-do="menu">🏠 Главное меню</button>';
+  if(S.mode==='guest') return `<p class="muted">Новую партию начинает ведущий.</p>${toMenu}`;
+  return `<button class="btn${big?' big':''}" data-do="rematch">🔁 Ещё партию</button>${S.mode==='host'?'<button class="btn alt" data-do="lobby">👥 Сменить состав</button>':''}${toMenu}`;
+}
+async function ending(g){
+  const coop=g.mode==='coop', won=g.result!=='eruption';
+  if(!won){ Board.erupt(true); SFX.play('boom'); await wait(2400); }
+  else { Board.rest(g.players.find(p=>p.place===1)?.id); confetti(); SFX.play('victory'); await wait(700); }
+  if(!state||state.id!==g.id) return;
+  const rank=[...g.players].sort((a,b)=>(a.place||99)-(b.place||99)||b.pos-a.pos), first=rank[0];
+  openModal(`<div class="emoji">${won?'🏆':'🌋'}</div><p class="kicker">${coop?'Конец экспедиции':'Конец гонки'}</p>
+    <h2>${won?(coop?'Вся команда спаслась!':`Побеждает ${esc(first.name)}!`):'Вулкан проснулся…'}</h2>
+    <p>${won?`Кругов пройдено: ${g.round}. Огонь на вышке виден издалека.`:`До вышки добрались: ${g.players.filter(p=>p.place).length} из ${g.players.length}. Попробуйте ещё раз!`}</p>
+    <ol class="rank">${rank.map((p,i)=>`<li style="--c:${H(p.hero).color}"><span>${p.place?['🥇','🥈','🥉'][p.place-1]||'✅':i+1}</span><img src="${ART[p.hero]}" alt=""><b>${esc(p.name)}</b><small>${p.place?'на вышке':`клетка ${p.pos}`}</small></li>`).join('')}</ol>
+    <div class="row mid">${overButtons(true)}<button class="btn alt" data-do="close">Посмотреть поле</button></div>`,won?'good over':'bad over');
+}
+
+/* ---------- панель хода ---------- */
+function hud(){
+  const g=state; if(!g) return;
+  const p=cur(g), h=H(p.hero), can=mayAct(g)&&!running&&!pending&&!Dice.on&&g.phase==='roll'&&U.sent!==g.seq;
+  if(U.use&&!(p.items[U.use]>0)) U.use=null;
+  const uses=['boost','lucky','compass'].filter(k=>p.items[k]>0);
+  const off=S.mode==='host'&&p.id!==S.pid&&!S.online.includes(p.id);
+  game.querySelector('.turn').innerHTML=g.phase==='over'?`<div class="row mid">${overButtons(true)}<button class="btn alt" data-do="result">Итоги</button></div>`:`
+    <div class="now" style="--c:${h.color}"><img src="${ART[p.hero]}" alt=""><div><small>Ходит</small><b>${esc(p.name)}</b><span>День ${Engine.dayOf(p.pos)+1} · ${Engine.DAYS[Engine.dayOf(p.pos)][1]}</span></div></div>
+    ${uses.length&&mayAct(g)&&!p.place?`<div class="items">${uses.map(k=>`<button class="item${U.use===k?' on':''}" data-do="use" data-id="${k}" title="${IT[k].text}">${IT[k].icon} ${IT[k].name} ×${p.items[k]}</button>`).join('')}</div>`:''}
+    ${U.use==='compass'?`<div class="compass">${[1,2,3,4,5,6].map(v=>`<button class="${U.compass===v?'on':''}" data-do="compass" data-id="${v}">${v}</button>`).join('')}</div>`:''}
+    <button class="roll" data-do="roll" ${can?'':'disabled'}><span>${p.place?'🪢':'🎲'}</span>${pending?'Кубик крутится…':!mayAct(g)?`Ходит ${esc(p.name)}`:off?`Бросить за игрока ${esc(p.name)}`:p.place?'Бросить верёвку помощи':'Бросить кубик'}</button>
+    <p class="hint">${p.slow?'🤢 Недомогание: бросок вдвое меньше. ':''}${U.use?IT[U.use].text:h.text}</p>`;
+  const v=game.querySelector('.volcano'); v.hidden=g.mode!=='coop';
+  if(g.mode==='coop') v.innerHTML=`<b>🌋 Кругов до извержения: ${Math.max(0,g.limit-g.volcano)}</b><div><i style="width:${Math.min(100,100*g.volcano/g.limit)}%"></i></div>`;
+  game.querySelector('.players').innerHTML=g.players.map((q,i)=>`<li class="${i===g.turn&&g.phase!=='over'?'on':''}" style="--c:${H(q.hero).color}">
+    <img src="${ART[q.hero]}" alt=""><div><b>${esc(q.name)}${S.mode!=='local'&&!S.online.includes(q.id)?' <em>не в сети</em>':''}</b><div class="bar"><i style="width:${100*q.pos/Engine.LAST}%"></i></div></div>
+    <span class="inv">${q.place?'🚩':''}${q.skip?'💤':''}${q.slow?'🤢':''}${Object.keys(IT).map(k=>IT[k].icon.repeat(q.items[k])).join('')}</span><strong>${q.pos}</strong></li>`).join('');
+  game.querySelector('.log').innerHTML=U.log.slice(0,6).map(t=>`<li>${esc(t)}</li>`).join('');
+  game.querySelector('[data-do="mute"]').textContent=SFX.muted?'🔇':'🔊';
+}
+
+/* ---------- действия ---------- */
+function act(cmd){
+  const g=S.game; if(!g||running) return false;
+  cmd.seq=state.seq;
+  if(S.mode==='guest'){
+    if(!hostConn||!hostConn.open||S.status!=='ok'){ toast('Нет связи с ведущим.'); return false; }
+    send(hostConn,{t:'cmd',cmd}); U.sent=state.seq; closeModal(); hud();
+    setTimeout(()=>{ if(U.sent===shownSeq&&!running){ U.sent=-1; Dice.close(); hud(); ask(state); } },6000);
+    return true;
+  }
+  if(!Engine.command(g,cmd,{pid:S.pid,local:S.mode==='local',host:S.mode==='host'})) return false;
+  if(S.mode==='local') LS.set('local',{game:g,at:Date.now()}); else broadcast();
+  render(); return true;
+}
+/* бросок: кубик крутится, а ход считается, когда игрок нажмёт «Стоп» */
+function begin(cmd){
+  const g=state; if(!g||running||pending||Dice.on||!S.game||U.sent===g.seq) return;
+  if(S.mode==='guest'&&(!hostConn||!hostConn.open||S.status!=='ok')){ toast('Восстанавливаем связь, попробуйте через пару секунд.'); return; }
+  if(cmd.use==='compass'){ act(cmd); return; }
+  const p=cur(g), duelling=cmd.type==='target', count=duelling||cmd.use==='lucky'?2:1;
+  closeModal(); pending={cmd,key:`${g.id}:${g.seq}`};
+  Dice.start({count,stop:true,title:duelling?'Дуэль на кокосах':cmd.type==='roll'?`${p.name} бросает кубик`:`${p.name}: ${Engine.CELLS[g.pending.cell].title}`,names:duelling?[p.name,who(g,cmd.id).name]:null});
+  if(S.mode==='guest') send(hostConn,{t:'spin',n:count}); else if(S.mode==='host') relaySpin(p.id,count);
+  hud();
+}
+function stopDice(){
+  if(!pending||!Dice.ready) return;
+  const {cmd,key}=pending; pending=null; Dice.stopped(); SFX.play('pop');
+  if(key!==`${state.id}:${state.seq}`||!act(cmd)){ Dice.close(); hud(); settle(); }
+}
+/* другой игрок крутит кубик прямо сейчас */
+function onSpin(pid,count){
+  if(!state||!S.game||pending||pid===S.pid) return;
+  if(running){ spinLater={pid,count,seq:S.game.seq}; return; }
+  const p=cur(state); if(state.phase==='over'||p.id!==pid) return;
+  Dice.start({count:count===2?2:1,title:state.phase==='target'?'Дуэль на кокосах':`${p.name} крутит кубик…`});
+  closeModal(); hud();
+  clearTimeout(spinGuard); spinGuard=setTimeout(()=>{ if(Dice.on&&!pending&&!running&&S.game&&state&&S.game.seq===state.seq){ Dice.close(); hud(); settle(); } },60000);
+}
+function startLocal(){
+  keepMenu();
+  const players=U.order.map((id,i)=>({id:'l'+i,hero:id,name:(U.names[id]||'').trim()||H(id).name}));
+  S.mode='local'; S.game=Engine.newGame(players,{mode:U.mode}); LS.set('local',{game:S.game,at:Date.now()}); render();
+}
+function rematch(){
+  const list=S.game.players.map(p=>({id:p.id,name:p.name,hero:p.hero}));
+  S.game=Engine.newGame(list,{mode:S.game.mode});
+  if(S.mode==='local') LS.set('local',{game:S.game,at:Date.now()}); else broadcast();
+  render();
+}
+function leave(){
+  if(S.mode==='guest'){ send(hostConn,{t:'bye'}); if(!S.game) LS.set('guest',null); }
+  netStop(); S.mode=null; S.game=null; S.roster=[]; render(); scrollTo(0,0);
+}
+function rules(){
+  openModal(`<h2>Как играть</h2><ul class="rules">
+    <li>По очереди жмите «Бросить кубик», а когда захотите — «СТОП!». Фишка пойдёт на столько клеток, сколько выпало.</li>
+    <li><b class="c-orange">Оранжевые</b> клетки дают шаги или ещё один бросок, <b class="c-blue">синие</b> отнимают ход или силы.</li>
+    <li><b class="c-green">Зелёные</b> дают предмет или переносят вперёд, <b class="c-red">красные</b> стрелки откатывают назад.</li>
+    <li>❓ — карта события, ⚔️ — схватка на кубике, 🔥 — костёр: назад дальше него не отбросит.</li>
+    <li>🛡️ срабатывает сам. 🍌, 🍀 и 🧭 включаются перед броском.</li>
+    <li>Нажмите на любую клетку, чтобы узнать, что на ней.</li></ul><button class="btn" data-do="close">Понятно</button>`,'help');
+}
+function copyInvite(){
+  const link=location.origin!=='null'&&location.protocol.startsWith('http')?`${location.origin}${location.pathname}?room=${S.code}`:'';
+  const hello='Играем в «Остров: 7 дней»!';
+  const text=link?`${hello} ${link}`:`${hello} Открой файл игры, вкладка «По сети», «Войти по коду»: ${S.code}`;
+  const copy=()=>(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast('Приглашение скопировано'),()=>toast(`Код комнаты: ${S.code}`));
+  if(canShare()) navigator.share(link?{text:hello,url:link}:{text}).catch(e=>{ if(e.name!=='AbortError') copy(); });
+  else copy();
+}
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-do]'); if(!b||b.disabled) return;
+  const id=b.dataset.id, what=b.dataset.do;
+  if(what==='tab'){ U.tab=id; render(); }
+  else if(what==='uninvite'){ U.invited=false; U.code=''; render(); }
+  else if(what==='pick'){ U.order=U.order.includes(id)?U.order.filter(x=>x!==id):[...U.order,id]; SFX.play('pop'); keepMenu(); render(); }
+  else if(what==='mine'){ U.hero=id; SFX.play('pop'); keepMenu(); render(); }
+  else if(what==='mode'){ if(S.mode==='host'){ S.opts.mode=id; broadcast(); } else U.mode=id; keepMenu(); render(); }
+  else if(what==='play-local') startLocal();
+  else if(what==='host'){ keepMenu(); S.name=U.name.trim()||H(U.hero).name; S.hero=U.hero; S.pid=tabPid(); S.opts={mode:U.mode}; hostRoom(); }
+  else if(what==='join'){ const code=U.code.trim().toUpperCase(); if(code.length!==5){ toast('Введите код из пяти знаков.'); return; } keepMenu(); S.name=U.name.trim()||H(U.hero).name; S.hero=U.hero; joinRoom(code); }
+  else if(what==='lobby-hero'){ S.hero=U.hero=id; keepMenu(); if(S.mode==='host'){ const me=S.roster.find(p=>p.pid===S.pid); if(me) me.hero=freeHero(id,S.pid); broadcast(); render(); } else send(hostConn,{t:'pick',hero:id}); }
+  else if(what==='copy') copyInvite();
+  else if(what==='start'){ if(S.mode==='host'){ S.game=Engine.newGame(S.roster.map(p=>({id:p.pid,name:p.name,hero:p.hero})),S.opts); broadcast(); render(); } }
+  else if(what==='leave'||what==='menu') leave();
+  else if(what==='lobby'){ backToLobby(); scrollTo(0,0); }
+  else if(what==='resume-local'){ const s=LS.get('local'); if(s){ S.mode='local'; S.game=s.game; render(); } }
+  else if(what==='resume-host'){ const s=LS.get('host'); if(s) hostRoom(s); }
+  else if(what==='resume-guest'){ const s=LS.get('guest'); if(s){ S.pid=s.pid; setTabPid(s.pid); S.name=s.name; S.hero=s.hero; joinRoom(s.code); } }
+  else if(what==='mute'){ SFX.toggle(); hud(); }
+  else if(what==='help'){ if(!running&&!Dice.on){ rules(); asked=''; } }
+  else if(what==='ok') closeModal();
+  else if(what==='close'){ closeModal(); settle(); }
+  else if(what==='overview') Board.toggleOverview();
+  else if(what==='use'){ U.use=U.use===id?null:id; SFX.play('pop'); hud(); }
+  else if(what==='compass'){ U.compass=+id; hud(); }
+  else if(what==='roll') begin({type:'roll',use:U.use,value:U.use==='compass'?U.compass:undefined});
+  else if(what==='stop') stopDice();
+  else if(what==='battle') begin({type:'battle'});
+  else if(what==='risk'){ if(id==='1') begin({type:'risk',take:true}); else act({type:'risk',take:false}); }
+  else if(what==='aim'){ if(state.pending&&state.pending.card==='duel') begin({type:'target',id}); else act({type:'target',id}); }
+  else if(what==='rematch'){ closeModal(); rematch(); }
+  else if(what==='result'){ if(state&&state.phase==='over'){ ended=null; settle(); } }
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.dataset.name) U.names[t.dataset.name]=t.value;
+  if(t.id==='oname') U.name=t.value;
+  if(t.id==='code') U.code=t.value.toUpperCase();
+  keepMenu();
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.code!=='Space'||game.hidden||ev.target.tagName==='INPUT') return;
+  if(pending){ ev.preventDefault(); if(!ev.repeat) stopDice(); return; }
+  if(ev.target.tagName==='BUTTON') return;
+  ev.preventDefault();
+  if(modalDone) closeModal(); else if(!modal.className) game.querySelector('.roll:not(:disabled)')?.click();
+});
+addEventListener('pagehide',()=>{ if(S.mode==='host') saveHost(); });
+render();
+
+</script>
+</body>
+</html>
