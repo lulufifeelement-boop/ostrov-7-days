@@ -18,7 +18,7 @@
 1. Загрузите файл `index.html` в корень репозитория.
 2. Откройте **Settings → Pages** и выберите **Source: GitHub Actions**.
 3. Откройте **Actions** и дождитесь успешного выполнения workflow **Deploy to GitHub Pages**.
-4. Адрес игры появится в настройках Pages. Обычно он имеет вид `https://<ваш-логин>.github.io/<имя-репозитория>/`.
+4. Адрес игры: https://lulufifeelement-boop.github.io/ostrov-7-days/
 
 Код не нужно собирать: GitHub Pages публикует готовый `index.html` напрямую. Репозиторий и сама опубликованная страница публичные.
 
